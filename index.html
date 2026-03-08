@@ -1,0 +1,355 @@
+<!DOCTYPE html>
+<html lang="ko">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>케이뱅크 물린 분들 필독 | 주식로케트</title>
+<style>
+  *{margin:0;padding:0;box-sizing:border-box}
+  :root{--red:#e63946;--dark:#0d1117;--card:#161b22;--border:#30363d;--yellow:#f9c74f;--green:#2dc653;--text:#c9d1d9;--muted:#8b949e}
+  body{font-family:-apple-system,'Apple SD Gothic Neo','Malgun Gothic','맑은 고딕',sans-serif;background:var(--dark);color:var(--text);line-height:1.7;overflow-x:hidden}
+
+  /* HERO */
+  .hero{background:linear-gradient(135deg,#0d1117 0%,#1a0a0a 50%,#0d1117 100%);padding:70px 20px 60px;text-align:center;position:relative;overflow:hidden}
+  .hero::before{content:'';position:absolute;inset:0;background:radial-gradient(ellipse at 50% 0%,rgba(230,57,70,.15) 0%,transparent 70%)}
+  .badge{display:inline-block;background:rgba(230,57,70,.15);border:1px solid rgba(230,57,70,.4);color:var(--red);padding:6px 16px;border-radius:99px;font-size:15px;font-weight:700;letter-spacing:.5px;margin-bottom:20px}
+  .hero h1{font-size:clamp(30px,5vw,54px);font-weight:900;line-height:1.2;margin-bottom:16px}
+  .hero h1 span{color:var(--red)}
+  .hero-sub{font-size:clamp(17px,2.5vw,22px);color:var(--muted);margin-bottom:36px;max-width:560px;margin-left:auto;margin-right:auto}
+  .drop-badge{display:inline-flex;align-items:center;gap:10px;background:rgba(230,57,70,.1);border:1px solid rgba(230,57,70,.3);border-radius:12px;padding:14px 24px;margin-bottom:36px;font-size:clamp(16px,2vw,19px)}
+  .drop-badge .arrow{font-size:24px;color:var(--red)}
+  .drop-badge .num{font-weight:900;color:var(--red)}
+  .questions{display:flex;flex-wrap:wrap;justify-content:center;gap:12px;margin-bottom:40px}
+  .q-chip{background:var(--card);border:1px solid var(--border);border-radius:10px;padding:12px 18px;font-size:16px;display:flex;align-items:center;gap:8px}
+  .q-chip .icon{font-size:20px}
+  .cta-btn{display:inline-block;background:linear-gradient(135deg,#e63946,#c1121f);color:#fff;font-weight:700;font-size:19px;padding:16px 40px;border-radius:12px;text-decoration:none;box-shadow:0 0 30px rgba(230,57,70,.35);transition:transform .2s,box-shadow .2s;cursor:pointer;border:none}
+  .cta-btn:hover{transform:translateY(-2px);box-shadow:0 0 45px rgba(230,57,70,.5)}
+  .channel-tag{margin-top:16px;color:var(--muted);font-size:15px}
+  .channel-tag span{color:var(--yellow);font-weight:700}
+
+  /* SECTIONS */
+  section{padding:60px 20px;max-width:860px;margin:0 auto}
+  .sec-label{font-size:14px;font-weight:700;letter-spacing:2px;color:var(--red);text-transform:uppercase;margin-bottom:10px}
+  .sec-title{font-size:clamp(24px,3.5vw,34px);font-weight:900;margin-bottom:28px;line-height:1.3}
+
+  /* WHY DOWN */
+  .reason-grid{display:grid;gap:16px}
+  .reason-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px 24px;display:flex;gap:18px;align-items:flex-start}
+  .reason-num{background:rgba(230,57,70,.15);border:1px solid rgba(230,57,70,.3);color:var(--red);font-weight:900;font-size:18px;width:40px;height:40px;border-radius:8px;display:flex;align-items:center;justify-content:center;flex-shrink:0}
+  .reason-card h3{font-size:16px;font-weight:700;margin-bottom:6px;color:#e6edf3}
+  .reason-card p{font-size:14px;color:var(--muted);line-height:1.65}
+
+  /* MOMENTUM */
+  .mom-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(240px,1fr));gap:16px}
+  .mom-card{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:22px;text-align:center}
+  .mom-icon{font-size:32px;margin-bottom:10px}
+  .mom-card h3{font-size:15px;font-weight:700;margin-bottom:8px;color:#e6edf3}
+  .mom-card p{font-size:13px;color:var(--muted)}
+  .mom-card.highlight{border-color:rgba(249,199,79,.3);background:rgba(249,199,79,.05)}
+
+  /* FLOOR */
+  .floor-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:28px;margin-bottom:20px}
+  .price-row{display:flex;align-items:center;gap:12px;margin-bottom:12px}
+  .price-tag{background:rgba(230,57,70,.1);border:1px solid rgba(230,57,70,.25);color:var(--red);font-weight:900;font-size:20px;padding:8px 18px;border-radius:8px}
+  .price-desc{font-size:14px;color:var(--muted)}
+  .warn-box{background:rgba(249,199,79,.06);border:1px solid rgba(249,199,79,.25);border-radius:10px;padding:14px 18px;font-size:14px;color:#e6edf3}
+  .warn-box strong{color:var(--yellow)}
+
+  /* DATE TIMELINE */
+  .timeline{display:flex;flex-direction:column;gap:0}
+  .tl-item{display:flex;gap:20px;position:relative;padding-bottom:24px}
+  .tl-item:last-child{padding-bottom:0}
+  .tl-left{display:flex;flex-direction:column;align-items:center;gap:0;flex-shrink:0;width:48px}
+  .tl-dot{width:14px;height:14px;border-radius:50%;background:var(--red);border:2px solid var(--red);flex-shrink:0;margin-top:4px}
+  .tl-dot.yellow{background:var(--yellow);border-color:var(--yellow)}
+  .tl-dot.green{background:var(--green);border-color:var(--green)}
+  .tl-line{flex:1;width:2px;background:var(--border);margin-top:4px}
+  .tl-item:last-child .tl-line{display:none}
+  .tl-content{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:16px 18px;flex:1}
+  .tl-date{font-size:12px;font-weight:700;color:var(--muted);letter-spacing:.5px;margin-bottom:4px}
+  .tl-content h3{font-size:15px;font-weight:700;color:#e6edf3;margin-bottom:4px}
+  .tl-content p{font-size:13px;color:var(--muted)}
+
+  /* STRATEGY */
+  .strat-tabs{display:flex;gap:10px;margin-bottom:20px;flex-wrap:wrap}
+  .strat-tab{padding:10px 20px;border-radius:8px;font-size:14px;font-weight:700;cursor:pointer;border:1px solid var(--border);background:var(--card);color:var(--muted);transition:.2s}
+  .strat-tab.active{background:rgba(230,57,70,.15);border-color:rgba(230,57,70,.4);color:#e6edf3}
+  .strat-panel{display:none}
+  .strat-panel.active{display:block}
+  .opt-grid{display:grid;grid-template-columns:1fr 1fr;gap:14px}
+  @media(max-width:500px){.opt-grid{grid-template-columns:1fr}}
+  .opt-card{background:var(--card);border:1px solid var(--border);border-radius:12px;padding:18px}
+  .opt-card .opt-label{font-size:11px;font-weight:700;letter-spacing:1px;text-transform:uppercase;margin-bottom:8px;padding:4px 10px;border-radius:6px;display:inline-block}
+  .opt-card.opt-exit .opt-label{background:rgba(230,57,70,.1);color:var(--red)}
+  .opt-card.opt-hold .opt-label{background:rgba(45,198,83,.1);color:var(--green)}
+  .opt-card h3{font-size:15px;font-weight:700;color:#e6edf3;margin-bottom:8px}
+  .opt-card ul{list-style:none;display:flex;flex-direction:column;gap:6px}
+  .opt-card ul li{font-size:13px;color:var(--muted);padding-left:16px;position:relative}
+  .opt-card ul li::before{content:'›';position:absolute;left:0;color:var(--red);font-weight:700}
+
+  /* TIP BOX */
+  .tip-box{background:rgba(45,198,83,.05);border:1px solid rgba(45,198,83,.2);border-radius:12px;padding:20px 22px;margin-top:20px}
+  .tip-box .tip-label{font-size:11px;font-weight:700;letter-spacing:1px;color:var(--green);margin-bottom:8px}
+  .tip-box p{font-size:14px;color:#e6edf3}
+  .tip-box code{background:rgba(45,198,83,.1);color:var(--green);padding:2px 8px;border-radius:4px;font-size:13px}
+
+  /* PENSION */
+  .pension-box{background:var(--card);border:1px solid var(--border);border-radius:14px;padding:24px;display:flex;gap:20px;align-items:flex-start}
+  .pension-icon{font-size:36px;flex-shrink:0}
+  .pension-box h3{font-size:17px;font-weight:700;color:#e6edf3;margin-bottom:8px}
+  .pension-box p{font-size:14px;color:var(--muted);line-height:1.65}
+  .highlight-text{color:var(--yellow);font-weight:700}
+
+  /* DISCLAIMER */
+  .disclaimer{background:var(--card);border-top:1px solid var(--border);padding:30px 20px;text-align:center;font-size:13px;color:var(--muted);max-width:100%}
+
+  /* DIVIDER */
+  .divider{border:none;border-top:1px solid var(--border);max-width:860px;margin:0 auto}
+
+  /* SCROLL ANIM */
+  .fade-in{opacity:0;transform:translateY(24px);transition:opacity .5s ease,transform .5s ease}
+  .fade-in.visible{opacity:1;transform:none}
+</style>
+</head>
+<body>
+
+<!-- HERO -->
+<div class="hero">
+  <div class="badge">🚀 주식로케트 긴급 분석</div>
+  <h1>케이뱅크 물리셨나요?<br><span>지금 이 3가지가 궁금하시죠</span></h1>
+  <p class="hero-sub">공모가 8,300원에서 이틀 만에 7,750원. 왜 빠진 건지, 어디까지 빠질지, 나는 뭘 해야 할지 — 오늘 다 정리해드립니다.</p>
+  <div class="drop-badge">
+    <span>9,880원</span>
+    <span class="arrow">↘</span>
+    <span class="num">7,750원</span>
+    <span style="color:var(--muted);font-size:13px">이틀 만에 <strong style="color:var(--red)">–21%</strong></span>
+  </div>
+  <div class="questions">
+    <div class="q-chip"><span class="icon">💰</span> 공모가 8,300원 다시 갈 수 있어?</div>
+    <div class="q-chip"><span class="icon">📉</span> 더 빠지면 어디까지야?</div>
+    <div class="q-chip"><span class="icon">🤔</span> 나는 지금 뭘 해야 해?</div>
+  </div>
+  <button class="cta-btn" onclick="document.getElementById('why').scrollIntoView({behavior:'smooth'})">지금 바로 확인하기 ↓</button>
+  <p class="channel-tag"><span>주식로케트</span> 채널 영상 핵심 요약</p>
+</div>
+
+<hr class="divider">
+
+<!-- WHY -->
+<section id="why" class="fade-in">
+  <p class="sec-label">원인 분석</p>
+  <h2 class="sec-title">왜 이렇게 빠진 건지 모르면<br>대응을 할 수가 없어요</h2>
+  <div class="reason-grid">
+    <div class="reason-card">
+      <div class="reason-num">1</div>
+      <div>
+        <h3>상장하자마자 팔 수 있는 물량이 너무 많았어요</h3>
+        <p>'락업(의무보유 확약)'을 한 기관이 겨우 12%였습니다. 나머지 88%는 상장 당일부터 바로 매도 가능. 첫날 큰손들이 4천만 주를 쏟아냈고, 그걸 개인이 다 받아낸 거예요.</p>
+      </div>
+    </div>
+    <div class="reason-card">
+      <div class="reason-num">2</div>
+      <div>
+        <h3>기존 투자자들이 돈 빼가는 구조였어요</h3>
+        <p>공모 주식 6천만 주 중 절반이 원래 주주의 구주매출. 회사에 새 돈이 들어오는 게 아니라, 먼저 탄 사람들이 내리는 상장이었어요.</p>
+      </div>
+    </div>
+    <div class="reason-card">
+      <div class="reason-num">3</div>
+      <div>
+        <h3>타이밍이 최악이었어요</h3>
+        <p>공모가 8,300원 자체도 "비싸다" 논란이 있었는데, 상장 직전 중동 전쟁 이슈까지 겹쳐 증시 전체가 흔들렸습니다. 케이뱅크만의 문제가 아니에요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- MOMENTUM -->
+<section class="fade-in">
+  <p class="sec-label">Q1. 공모가 회복 가능?</p>
+  <h2 class="sec-title">가능은 한데, 시간이 걸릴 수 있어요</h2>
+  <div class="mom-grid">
+    <div class="mom-card highlight">
+      <div class="mom-icon">💵</div>
+      <h3>대출 여력 24조 원 확보</h3>
+      <p>상장으로 BIS 비율 급상승. 은행은 대출 많이 해줄수록 이자로 돈 버는 구조. 엔진이 훨씬 커진 거예요.</p>
+    </div>
+    <div class="mom-card">
+      <div class="mom-icon">🛍️</div>
+      <h3>무신사·네이버페이 제휴</h3>
+      <p>무신사 앱 내 계좌 개설, 소상공인 대출 상반기 출시. 새로운 고객 유입 채널 확대.</p>
+    </div>
+    <div class="mom-card">
+      <div class="mom-icon">🌐</div>
+      <h3>디지털화폐 해외 송금</h3>
+      <p>거의 공짜로 해외 송금 가능한 BaaS·스테이블코인 사업 준비 중.</p>
+    </div>
+    <div class="mom-card">
+      <div class="mom-icon">📊</div>
+      <h3>카카오뱅크 대비 30% 할인</h3>
+      <p>비슷한 가게 두 개인데 케이뱅크가 세일 중인 상태. 밸류에이션 매력도 존재.</p>
+    </div>
+  </div>
+  <div style="margin-top:16px;background:rgba(249,199,79,.06);border:1px solid rgba(249,199,79,.2);border-radius:10px;padding:14px 18px;font-size:14px">
+    ⚠️ <strong style="color:var(--yellow)">핵심은</strong> <span style="color:var(--text)">그냥 기다린다고 오르는 게 아니라, 호재 뉴스가 나와야 움직입니다. 무신사·네이버 제휴 성과 또는 <strong>10월 업비트 재계약 확정</strong>이 분기점이에요.</span>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- FLOOR -->
+<section class="fade-in">
+  <p class="sec-label">Q2. 바닥이 어디야?</p>
+  <h2 class="sec-title">바닥은 아무도 못 맞추지만,<br>기준은 잡을 수 있어요</h2>
+  <div class="floor-box">
+    <div class="price-row">
+      <div class="price-tag">7,000원</div>
+      <div class="price-desc">핵심 지지 구간 — 이 가격이 무너지면 6,500원까지 쭉 밀릴 수 있어요</div>
+    </div>
+    <p style="font-size:13px;color:var(--muted)">예전 투자자 매입 단가 ≈ 6,500원 / 공모가 8,300원 → 그 중간값이 7,000원. 이 구간에서 버텨주는지가 중요합니다.</p>
+  </div>
+  <h3 style="font-size:16px;font-weight:700;margin-bottom:14px;color:#e6edf3">⏰ 바닥보다 더 중요한 — 추가 물량 해제 일정</h3>
+  <div class="timeline">
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot yellow"></div><div class="tl-line"></div></div>
+      <div class="tl-content">
+        <div class="tl-date">2026년 6월</div>
+        <h3>전체 주식의 약 9% 추가로 풀림</h3>
+        <p>락업 해제 1차. 주가 출렁임 가능성 있어요.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot"></div><div class="tl-line"></div></div>
+      <div class="tl-content">
+        <div class="tl-date">2026년 9월</div>
+        <h3>21% 추가로 풀림 (사모펀드 물량 포함)</h3>
+        <p>가장 큰 물량 해제. 이 시점 전에 전략을 미리 정해두세요.</p>
+      </div>
+    </div>
+    <div class="tl-item">
+      <div class="tl-left"><div class="tl-dot green"></div></div>
+      <div class="tl-content">
+        <div class="tl-date">2026년 10월</div>
+        <h3>업비트 제휴 계약 만료 (최대 변수)</h3>
+        <p>케이뱅크 수익의 핵심 축. 재계약 여부에 따라 이야기가 완전히 달라질 수 있어요.</p>
+      </div>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- STRATEGY -->
+<section class="fade-in">
+  <p class="sec-label">Q3. 나는 지금 뭘 해야 해?</p>
+  <h2 class="sec-title">상황에 따라 전략이 달라요</h2>
+  <div class="strat-tabs">
+    <button class="strat-tab active" onclick="switchTab(this,'tab1')">📋 공모주 청약자</button>
+    <button class="strat-tab" onclick="switchTab(this,'tab2')">📈 상장 첫날 매수자</button>
+  </div>
+
+  <div class="strat-panel active" id="tab1">
+    <div class="opt-grid">
+      <div class="opt-card opt-exit">
+        <span class="opt-label">빠르게 정리</span>
+        <h3>공모가 근처에서 나눠서 파세요</h3>
+        <ul>
+          <li>8,300원 근처에는 "본전이다 팔자" 대기 물량 잔뜩 있어요</li>
+          <li>올라오는 김에 한 번에 다 팔면 타이밍 놓칠 수 있어요</li>
+          <li>나눠서 분할 매도 전략 권장</li>
+        </ul>
+      </div>
+      <div class="opt-card opt-hold">
+        <span class="opt-label">길게 보기</span>
+        <h3>7,500원 이하에서 분할 매수 + 묻어두기</h3>
+        <ul>
+          <li>평균 단가를 낮춰서 6개월~1년 보유</li>
+          <li>10월 업비트 재계약 결과 꼭 확인</li>
+          <li>재계약 실패 시 즉시 손절 각오 필요</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="strat-panel" id="tab2">
+    <div style="background:rgba(230,57,70,.06);border:1px solid rgba(230,57,70,.2);border-radius:10px;padding:14px 18px;font-size:14px;margin-bottom:16px">
+      ⚠️ 9,000원 이상 매수 시 현재 <strong style="color:var(--red)">–15% 이상</strong>. 단기 회복은 솔직히 어렵습니다.
+    </div>
+    <div class="opt-grid">
+      <div class="opt-card opt-exit">
+        <span class="opt-label">더 잃기 싫으면</span>
+        <h3>7,000원 지지 여부를 지켜보세요</h3>
+        <ul>
+          <li>7,000원이 무너지면 추가 하락 가능</li>
+          <li>손절 기준선으로 활용하세요</li>
+        </ul>
+      </div>
+      <div class="opt-card opt-hold">
+        <span class="opt-label">버틸 거라면</span>
+        <h3>추가 매수는 전체 투자금의 10% 이내만</h3>
+        <ul>
+          <li>한 종목 올인이 제일 위험해요</li>
+          <li>6월·9월·10월 시점 전에 전략 미리 결정</li>
+          <li>업비트 재계약 결과가 핵심 변수</li>
+        </ul>
+      </div>
+    </div>
+  </div>
+
+  <div class="tip-box">
+    <div class="tip-label">💡 꿀팁 — 큰손들이 사는지 파는지 확인하는 법</div>
+    <p>네이버 증권 → 케이뱅크 검색 → <code>투자자별 매매동향</code> 탭<br>
+    기관·외국인이 <strong style="color:var(--green)">(+)면 사는 중</strong>, <strong style="color:var(--red)">(–)면 파는 중</strong>. 매일 볼 필요 없고 일주일에 한 번만 체크해도 흐름이 보여요.</p>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- PENSION -->
+<section class="fade-in">
+  <p class="sec-label">많이들 물어보시는 것</p>
+  <h2 class="sec-title">국민연금이 273만 주 샀다는데<br>좋은 거 아닌가요?</h2>
+  <div class="pension-box">
+    <div class="pension-icon">🏛️</div>
+    <div>
+      <h3>드문 일이긴 한데, "내일 당장 오른다"는 뜻은 아니에요</h3>
+      <p>2024년 상장 77개 종목 중 96%는 기관이 첫날 팔고 나갔어요. 케이뱅크는 반대로 큰손이 샀으니 드문 일이 맞아요. 하지만 LG CNS도 큰손이 사고 4개월간 공모가 아래에서 맴돌았습니다.<br><br>
+      <span class="highlight-text">큰손이 산다는 건 "나중에 괜찮을 거야"라는 뜻이지, "당장 오른다"는 뜻이 아니에요.</span> 이것만 기억하세요.</p>
+    </div>
+  </div>
+</section>
+
+<hr class="divider">
+
+<!-- CTA BOTTOM -->
+<section style="text-align:center;padding:60px 20px" class="fade-in">
+  <p class="sec-label">주식로케트</p>
+  <h2 style="font-size:clamp(22px,3.5vw,32px);font-weight:900;margin-bottom:12px">영상에서 더 자세히 설명해드려요</h2>
+  <p style="color:var(--muted);font-size:15px;margin-bottom:32px;max-width:480px;margin-left:auto;margin-right:auto">비교 종목 데이터, 구체적인 숫자, 실전 매도 타이밍까지 — 영상에서 어려운 용어 없이 쉽게 정리해드렸어요.</p>
+  <a href="https://youtu.be/zKfnnEggLjE" target="_blank" class="cta-btn">📺 유튜브 영상 바로 보기</a>
+  <p style="margin-top:20px;font-size:13px;color:var(--muted)">모르는 거 있으면 댓글로 편하게 남겨주세요. 하나하나 답변드릴게요.</p>
+</section>
+
+<div class="disclaimer">
+  ⚠️ 본 페이지는 정보 제공 목적이며, 특정 종목에 대한 매수·매도 추천이 아닙니다. 투자 판단과 책임은 본인에게 있습니다.
+</div>
+
+<script>
+  // Tab switch
+  function switchTab(btn, id) {
+    document.querySelectorAll('.strat-tab').forEach(t => t.classList.remove('active'));
+    document.querySelectorAll('.strat-panel').forEach(p => p.classList.remove('active'));
+    btn.classList.add('active');
+    document.getElementById(id).classList.add('active');
+  }
+
+  // Scroll fade-in
+  const obs = new IntersectionObserver(entries => {
+    entries.forEach(e => { if(e.isIntersecting) e.target.classList.add('visible'); });
+  }, {threshold: 0.1});
+  document.querySelectorAll('.fade-in').forEach(el => obs.observe(el));
+</script>
+</body>
+</html>
